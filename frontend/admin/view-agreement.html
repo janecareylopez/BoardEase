@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Signed Rental Agreement | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="agreements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="agreements.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Signed Rental Agreement</h1>
+            <p id="pageSub">Copy of the signed rental agreement on file.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-viewer" id="docViewer">
+        <div class="skeleton" style="height:300px"></div>
+      </section>
+      <div class="form-actions end no-print" style="max-width:760px;margin:1rem auto 0">
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/view-agreement.js"></script>
+</body>
+</html>

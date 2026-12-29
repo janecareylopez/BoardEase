@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Bill Details | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="billing">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="billing.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Rental Bill Details</h1>
+            <p id="pageSub">Billing record with the amount due, due date, outstanding balance, and payment status.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="receipt-layout">
+        <div class="receipt-wrap">
+          <article class="receipt" id="receipt" aria-labelledby="bTitle">
+            <header class="receipt-head">
+              <img class="logo-mark" src="../assets/icons/logo.svg" alt="" width="44" height="36" />
+              <span class="receipt-brand">BoardEase</span>
+              <h2 id="bTitle">Loading…</h2>
+              <p class="receipt-no" id="bNo">&nbsp;</p>
+            </header>
+            <dl class="receipt-meta">
+              <div><dt>Tenant</dt><dd id="bTenant">—</dd></div>
+              <div><dt>Room</dt><dd id="bRoom">—</dd></div>
+              <div><dt>Billing period</dt><dd id="bPeriod">—</dd></div>
+              <div><dt>Due date</dt><dd id="bDue">—</dd></div>
+            </dl>
+            <ul class="receipt-lines" id="bLines"></ul>
+            <footer class="receipt-foot">
+              <span>Payment status</span>
+              <span id="bStatus"></span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-primary" id="payBtn"><span data-icon="card" data-class="icon icon-sm"></span> Record cash payment</button>
+          <button type="button" class="btn btn-outline" id="chargeBtn"><span data-icon="plus" data-class="icon icon-sm"></span> Add applicable charge</button>
+          <a class="btn btn-outline hidden" id="breakdownBtn" href="#"><span data-icon="bolt" data-class="icon icon-sm"></span> View utility billing breakdown</a>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Payment history</h3></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Payment date</th><th>Payment method</th><th>Reference number</th><th>Amount paid</th><th>Payment status</th><th>View</th></tr></thead>
+          <tbody id="payRows"><tr><td colspan="6"><div class="skeleton"></div></td></tr></tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/bill-details.js"></script>
+</body>
+</html>

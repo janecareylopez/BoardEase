@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Tenant Registration | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="tenants">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="tenants.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Tenant Registration</h1>
+            <p id="pageSub">A user account with a unique username and temporary password is created upon registration.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="form-wrap">
+        <div class="steps" aria-label="Registration steps">
+          <div class="step active" data-step="1"><span class="num">1</span> Tenant information</div>
+          <div class="step" data-step="2"><span class="num">2</span> Room assignment</div>
+          <div class="step" data-step="3"><span class="num">3</span> User account</div>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <!-- STEP 1 -->
+          <div class="step-panel" data-panel="1">
+            <section class="form-section">
+              <h3><span data-icon="user" data-class="icon icon-sm"></span> Personal information</h3>
+              <div class="form-grid">
+                <div class="field"><label for="firstName">First name <span class="req">*</span></label><input class="input" id="firstName" name="firstName" required /><small class="error-text"></small></div>
+                <div class="field"><label for="lastName">Last name <span class="req">*</span></label><input class="input" id="lastName" name="lastName" required /><small class="error-text"></small></div>
+                <div class="field"><label for="birthdate">Date of birth <span class="req">*</span></label><input class="input" id="birthdate" name="birthdate" type="date" required /><small class="error-text"></small></div>
+                <div class="field"><label for="sex">Sex <span class="req">*</span></label>
+                  <select class="select" id="sex" name="sex" required><option value="">Select…</option><option>Female</option><option>Male</option></select><small class="error-text"></small></div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3><span data-icon="phone" data-class="icon icon-sm"></span> Contact information</h3>
+              <div class="form-grid">
+                <div class="field"><label for="contact">Mobile number <span class="req">*</span></label><input class="input" id="contact" name="contact" type="tel" placeholder="09XX XXX XXXX" required pattern="^(09|\+639)\d{2}\s?\d{3}\s?\d{4}$" /><small class="error-text"></small></div>
+                <div class="field"><label for="email">Email address <span class="req">*</span></label><input class="input" id="email" name="email" type="email" placeholder="name@email.com" required /><small class="error-text"></small></div>
+                <div class="field full"><label for="address">Home address</label><input class="input" id="address" name="address" placeholder="Street, Barangay, City / Province" /></div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3><span data-icon="shield" data-class="icon icon-sm"></span> Emergency contact</h3>
+              <div class="form-grid">
+                <div class="field"><label for="emName">Full name <span class="req">*</span></label><input class="input" id="emName" name="emName" required /><small class="error-text"></small></div>
+                <div class="field"><label for="emRelation">Relationship <span class="req">*</span></label><input class="input" id="emRelation" name="emRelation" placeholder="e.g. Mother" required /><small class="error-text"></small></div>
+                <div class="field"><label for="emContact">Mobile number <span class="req">*</span></label><input class="input" id="emContact" name="emContact" type="tel" placeholder="09XX XXX XXXX" required pattern="^(09|\+639)\d{2}\s?\d{3}\s?\d{4}$" /><small class="error-text"></small></div>
+              </div>
+            </section>
+
+            <div class="note"><span data-icon="info" data-class="icon icon-sm"></span> Fields marked with * are required. Tenant information can be updated later from the tenant profile.</div>
+
+            <div class="form-actions">
+              <a href="tenants.html" class="btn btn-ghost">Cancel</a>
+              <button type="button" class="btn btn-primary" id="toStep2">Next <span data-icon="arrowRight" data-class="icon icon-sm"></span></button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-panel hidden" data-panel="2">
+            <section class="form-section">
+              <h3><span data-icon="home" data-class="icon icon-sm"></span> Room assignment</h3>
+              <div class="form-grid">
+                <div class="field"><label for="room">Room <span class="req">*</span></label>
+                  <select class="select" id="room" name="room" required><option value="">Loading rooms…</option></select>
+                  <small class="room-hint" id="roomHint">Only available rooms are listed. Rooms that reached their maximum occupancy cannot be assigned.</small><small class="error-text"></small></div>
+                <div class="field"><label for="moveIn">Move-in date <span class="req">*</span></label><input class="input" id="moveIn" name="moveIn" type="date" required /><small class="error-text"></small></div>
+                <div class="field"><label for="roomType">Room type</label><input class="input" id="roomType" readonly placeholder="—" /></div>
+                <div class="field"><label for="rate">Monthly rental rate</label><input class="input" id="rate" readonly placeholder="—" /></div>
+              </div>
+            </section>
+
+            <div class="note"><span data-icon="info" data-class="icon icon-sm"></span> The move-in date is used as the basis for occupancy days when allocating shared utility charges.</div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="backTo1"><span data-icon="arrowLeft" data-class="icon icon-sm"></span> Back</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Register tenant</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- STEP 3 -->
+        <section class="card success-card hidden" data-panel="3">
+          <div class="success-head">
+            <div class="success-icon"><span data-icon="check" data-class="icon"></span></div>
+            <div>
+              <h3 id="successTitle">Tenant registered successfully</h3>
+              <p>A user account was created for the tenant. Give these login details to the tenant.</p>
+            </div>
+          </div>
+          <div class="credentials">
+            <div><label>Username</label><div class="val"><span id="credUser">—</span><button type="button" data-copy="credUser" aria-label="Copy username"><span data-icon="copy" data-class="icon icon-sm"></span></button></div></div>
+            <div><label>Temporary password</label><div class="val"><span id="credPass">—</span><button type="button" data-copy="credPass" aria-label="Copy password"><span data-icon="copy" data-class="icon icon-sm"></span></button></div></div>
+          </div>
+          <div class="note"><span data-icon="lock" data-class="icon icon-sm"></span> The tenant will be required to change this temporary password on their first login.</div>
+          <div class="form-actions end">
+            <a href="register-tenant.html" class="btn btn-ghost">Register another</a>
+            <a href="tenants.html" class="btn btn-primary">Done</a>
+          </div>
+        </section>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/register-tenant.js"></script>
+</body>
+</html>

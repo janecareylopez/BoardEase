@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Create Announcement | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="announcements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="announcements.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Create Announcement</h1>
+            <p id="pageSub">Published announcements are visible to tenants, and each active tenant receives a notification.</p>
+          </div>
+        </div>
+      </header>
+
+      <form class="form-wrap" id="annForm" novalidate>
+        <section class="form-section">
+          <h3><span data-icon="megaphone" data-class="icon icon-sm"></span> Announcement details</h3>
+          <div class="form-grid">
+            <div class="field full"><label for="title">Title <span class="req">*</span></label><input class="input" id="title" name="title" maxlength="100" required /><small class="error-text"></small></div>
+            <div class="field full"><label for="category">Category <span class="req">*</span></label>
+              <select class="select" id="category" name="category" required>
+                <option value="">Select a category…</option>
+                <option>General</option><option>Billing</option><option>Maintenance</option><option>House rules</option><option>Event</option>
+              </select><small class="error-text"></small></div>
+            <div class="field full"><label for="body">Message <span class="req">*</span></label><textarea class="textarea" id="body" name="body" maxlength="1000" required style="min-height:150px"></textarea><small class="room-hint" id="bodyCount">0 / 1000</small><small class="error-text"></small></div>
+            <div class="field"><label for="eventDate">Date</label><input class="input" id="eventDate" name="eventDate" type="date" /><small class="room-hint">The day this announcement is about, such as an interruption or an activity. Optional.</small><small class="error-text"></small></div>
+          </div>
+        </section>
+        <div class="form-actions end">
+          <a href="announcements.html" class="btn btn-ghost">Cancel</a>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Publish announcement</button>
+        </div>
+      </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/announcement-form.js"></script>
+</body>
+</html>

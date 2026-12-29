@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Visitor Records | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="visitors">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Visitor Records</h1>
+            <p id="pageSub">Visitor names, visit dates, and visit details recorded under each tenant profile.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabs-row">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-filter="today">Today <span class="count" id="countToday">0</span></button>
+          <button class="tab" role="tab" data-filter="all">All records <span class="count" id="countAll">0</span></button>
+        </div>
+        <a href="add-visitor.html" class="btn btn-primary"><span data-icon="plus" data-class="icon icon-sm"></span> Record visitor</a>
+      </div>
+
+      <div class="search">
+        <span data-icon="search" data-class="icon"></span>
+        <label for="search" class="sr-only">Search visitors</label>
+        <input id="search" class="input" type="search" placeholder="Search visitor or tenant name…" />
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Visitor name</th><th>Tenant visited</th><th>Room</th><th>Visit date</th><th>Time in</th><th>Time out</th><th>View</th></tr></thead>
+          <tbody id="visitorRows"><tr><td colspan="7"><div class="skeleton"></div></td></tr></tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/visitors.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Announcements and Notifications | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="announcements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Announcements and Notifications</h1>
+            <p id="pageSub">Publish announcements and monitor the notifications and reminders sent to tenants.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabs-row">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="announcements">Announcements</button>
+          <button class="tab" role="tab" data-tab="notifications">Notifications</button>
+        </div>
+        <a href="announcement-form.html" class="btn btn-primary"><span data-icon="plus" data-class="icon icon-sm"></span> Create announcement</a>
+      </div>
+
+      <!-- Announcements tab -->
+      <div data-panel="announcements">
+        <section class="summary-row">
+          <div class="summary"><div class="stat-icon"><span data-icon="megaphone" data-class="icon"></span></div><div><small>Published announcements</small><strong id="sPublished">–</strong></div></div>
+          <div class="summary"><div class="stat-icon"><span data-icon="calendar" data-class="icon"></span></div><div><small>Published this month</small><strong id="sMonth">–</strong></div></div>
+          <div class="summary accent"><div class="stat-icon"><span data-icon="bell" data-class="icon"></span></div><div><small>Notifications sent this month</small><strong id="sNotif">–</strong></div></div>
+        </section>
+        <div class="section-head" style="margin-top:0">
+          <h3>Published announcements</h3>
+          <div class="search" style="margin:0">
+            <span data-icon="search" data-class="icon"></span>
+            <label for="annSearch" class="sr-only">Search announcements</label>
+            <input id="annSearch" class="input" type="search" placeholder="Search announcements…" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Announcement</th><th>Category</th><th>Date</th><th>Date published</th><th>Actions</th></tr></thead>
+            <tbody id="annRows"><tr><td colspan="5"><div class="skeleton"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Notifications tab -->
+      <div data-panel="notifications" class="hidden">
+        <div class="filter-bar">
+          <label class="sr-only" for="nType">Type</label>
+          <select class="select" id="nType">
+            <option value="">All types</option>
+            <option value="Bill">Rental and utility bills</option>
+            <option value="Payment">Payment verification</option>
+            <option value="Reminder">Payment reminders</option>
+            <option value="Contract">Contract expiration</option>
+            <option value="Request">Complaint and maintenance request updates</option>
+            <option value="Announcement">Announcements</option>
+          </select>
+          <label class="sr-only" for="nStatus">Status</label>
+          <select class="select" id="nStatus">
+            <option value="">All statuses</option>
+            <option value="Unread">Unread</option>
+            <option value="Read">Read</option>
+          </select>
+          <div class="search">
+            <span data-icon="search" data-class="icon"></span>
+            <label for="nSearch" class="sr-only">Search notifications</label>
+            <input id="nSearch" class="input" type="search" placeholder="Search tenant or message…" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tenant</th><th>Type</th><th>Message</th><th>Date sent</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="notifRows"><tr><td colspan="6"><div class="skeleton"></div></td></tr></tbody>
+          </table>
+        </div>
+        <div class="pager" id="notifPager"></div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/announcements.js"></script>
+</body>
+</html>

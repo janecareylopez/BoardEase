@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Reports | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="reports">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Reports</h1>
+            <p id="pageSub">Overview of boarding house operations and reports generated from available records.</p>
+          </div>
+        </div>
+        <div class="page-head-actions">
+          <div class="head-buttons no-print">
+            <label class="period-picker"><span data-icon="calendar" data-class="icon icon-sm"></span><span class="sr-only">Period</span><select id="repPeriod"></select></label>
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabs-row no-print">
+        <div class="tabs" role="tablist" id="repTabs">
+          <button class="tab active" role="tab" data-type="overview">Overview</button>
+          <button class="tab" role="tab" data-type="tenants">Tenants</button>
+          <button class="tab" role="tab" data-type="occupancy">Room occupancy</button>
+          <button class="tab" role="tab" data-type="billing">Billing</button>
+          <button class="tab" role="tab" data-type="payments">Payments</button>
+          <button class="tab" role="tab" data-type="balances">Outstanding balances</button>
+          <button class="tab" role="tab" data-type="requests">Complaints and requests</button>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <div data-panel="overview">
+        <section class="stat-grid" aria-label="Key figures">
+          <div class="stat"><div class="stat-icon"><span data-icon="user" data-class="icon"></span></div><div class="stat-value" id="kTenants">–</div><div class="stat-foot">Active tenants</div></div>
+          <div class="stat"><div class="stat-icon"><span data-icon="home" data-class="icon"></span></div><div class="stat-value" id="kOcc">–</div><div class="stat-foot">Occupied rooms</div></div>
+          <div class="stat"><div class="stat-icon"><span data-icon="check" data-class="icon"></span></div><div class="stat-value stat-money" id="kCollected">–</div><div class="stat-foot" id="kCollectedLbl">Collected</div></div>
+          <div class="stat"><div class="stat-icon"><span data-icon="clock" data-class="icon"></span></div><div class="stat-value stat-money" id="kOutstanding">–</div><div class="stat-foot">Outstanding balance</div></div>
+          <div class="stat"><div class="stat-icon"><span data-icon="wrench" data-class="icon"></span></div><div class="stat-value" id="kRequests">–</div><div class="stat-foot">Unresolved requests</div></div>
+        </section>
+
+        <section class="chart-grid">
+          <article class="card">
+            <div class="card-title">Amount billed and collected, last 6 months</div>
+            <div class="legend-inline"><span><i class="sw sw-billed"></i>Billed</span><span><i class="sw sw-collected"></i>Collected</span></div>
+            <div class="bar-chart" id="barChart" role="img" aria-label="Billed and collected amounts per month"></div>
+            <table class="sr-only" id="barTable"></table>
+          </article>
+          <article class="card">
+            <div class="card-title">Room occupancy status</div>
+            <div class="donut-wrap" style="justify-content:center">
+              <div class="donut" id="repDonut"><div class="donut-center"><strong id="repRooms">–</strong><span>rooms</span></div></div>
+              <ul class="legend" id="repLegend"></ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="card no-print" style="margin-top:1.25rem">
+          <div class="card-title">Generate a report</div>
+          <form class="gen-grid" id="genForm" novalidate>
+            <div class="field"><label for="gType">Report type</label>
+              <select class="select" id="gType">
+                <option value="tenants">Tenant report</option>
+                <option value="occupancy">Room occupancy report</option>
+                <option value="billing">Rental and utility billing report</option>
+                <option value="payments">Payment report</option>
+                <option value="balances">Outstanding balance report</option>
+                <option value="requests">Complaint and maintenance request report</option>
+              </select></div>
+            <div class="field"><label for="gFrom">From</label><input class="input" type="date" id="gFrom" /></div>
+            <div class="field"><label for="gTo">To</label><input class="input" type="date" id="gTo" /></div>
+            <div class="field"><label>&nbsp;</label><button type="submit" class="btn btn-primary">Generate report</button></div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Report table -->
+      <section class="card hidden" data-panel="table">
+        <div class="detail-card-head">
+          <div><h3 id="repTitle">Report</h3><div class="sub"><span>Generated on <span id="repDate"></span></span></div></div>
+          <div class="head-buttons no-print">
+            <button type="button" class="btn btn-outline" id="downloadBtn"><span data-icon="download" data-class="icon icon-sm"></span> Download</button>
+            <button type="button" class="btn btn-primary" id="printBtn">Print</button>
+          </div>
+        </div>
+        <div class="filter-bar no-print" id="rangeBar">
+          <div class="field"><label for="rFrom">From</label><input class="input" type="date" id="rFrom" /></div>
+          <div class="field"><label for="rTo">To</label><input class="input" type="date" id="rTo" /></div>
+          <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-outline" id="applyRange">Apply</button></div>
+        </div>
+        <div class="report-summary" id="repSummary"></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead id="repHead"></thead>
+            <tbody id="repRows"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/reports.js"></script>
+</body>
+</html>

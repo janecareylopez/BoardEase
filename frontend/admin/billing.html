@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Billing and Payments | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="billing">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Billing and Payments</h1>
+            <p id="pageSub">Automated rental billing, utility computation and allocation, and payment recording and verification.</p>
+          </div>
+        </div>
+        <div class="page-head-actions">
+          <div class="head-buttons">
+            <button type="button" class="btn btn-outline" id="consumptionBtn"><span data-icon="bolt" data-class="icon icon-sm"></span> Record utility consumption</button>
+            <button type="button" class="btn btn-primary" id="generateBtn"><span data-icon="plus" data-class="icon icon-sm"></span> Generate rental bills</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary-row" aria-label="Summary">
+        <div class="summary"><div class="stat-icon"><span data-icon="bill" data-class="icon"></span></div><div><small id="lblBilled">Total amount due</small><strong id="sumBilled">–</strong></div></div>
+        <div class="summary"><div class="stat-icon"><span data-icon="check" data-class="icon"></span></div><div><small>Confirmed payments</small><strong id="sumCollected">–</strong></div></div>
+        <div class="summary accent"><div class="stat-icon"><span data-icon="clock" data-class="icon"></span></div><div><small>Outstanding balance</small><strong id="sumOutstanding">–</strong></div></div>
+      </section>
+
+      <div class="tabs-row">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="rent">Rental bills</button>
+          <button class="tab" role="tab" data-tab="utility">Utility bills</button>
+          <button class="tab" role="tab" data-tab="payments">Payments <span class="count" id="cPending">0</span></button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search">
+          <span data-icon="search" data-class="icon"></span>
+          <label for="search" class="sr-only">Search</label>
+          <input id="search" class="input" type="search" placeholder="Search tenant or room…" />
+        </div>
+        <label class="sr-only" for="fPeriod">Billing period</label>
+        <select class="select" id="fPeriod"></select>
+        <label class="sr-only" for="fStatus">Status</label>
+        <select class="select" id="fStatus"></select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead id="billHead"></thead>
+          <tbody id="billRows"><tr><td colspan="8"><div class="skeleton"></div></td></tr></tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/billing.js"></script>
+</body>
+</html>
