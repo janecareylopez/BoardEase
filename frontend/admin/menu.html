@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BoardEase – A Mobile Boarding House Management and Tenant Monitoring Application" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>BoardEase | Get started</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <header class="menu-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="BoardEase home">
+        <img class="logo-mark" src="../assets/icons/logo.svg" alt="" width="40" height="33" />
+        <span class="logo-text">Board<span>Ease</span></span>
+      </a>
+      <div class="menu-title">
+        <h1>Welcome to BoardEase</h1>
+        <p>Choose your account type to continue</p>
+      </div>
+      <div class="dropdown" data-dropdown>
+        <button type="button" class="icon-btn round" data-dropdown-toggle aria-label="Open menu" aria-expanded="false"><span data-icon="menu"></span></button>
+        <div class="dropdown-menu">
+          <a href="index.html"><span data-icon="home" data-class="icon icon-sm"></span> Home</a>
+          <a href="index.html#about"><span data-icon="info" data-class="icon icon-sm"></span> About</a>
+          <a href="index.html#support"><span data-icon="phone" data-class="icon icon-sm"></span> Support</a>
+          <a href="login.html"><span data-icon="lock" data-class="icon icon-sm"></span> Log in</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="role-grid">
+      <article class="role-card">
+        <div class="feature-icon"><span data-icon="shield"></span></div>
+        <h3>Administrator/Owner</h3>
+        <p>Manage tenant accounts, room assignments, visitor records, rental and utility billing, payment verification, rental agreements and deposits, complaints and maintenance requests, announcements, and reports.</p>
+        <a href="login.html?role=admin" class="btn btn-primary btn-block">Log in as Administrator/Owner</a>
+      </article>
+      <article class="role-card">
+        <div class="feature-icon"><span data-icon="user"></span></div>
+        <h3>Tenant</h3>
+        <p>View your room information, rental and utility bills, payment records, rental agreement, and deposit records. Submit proof of online payment, complaints, and maintenance requests.</p>
+        <a href="../tenant/login.html" class="btn btn-ghost btn-block">Log in as Tenant</a>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Board<span>Ease</span></span>
+        <p>A boarding house management and tenant monitoring application.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span id="year"></span> BoardEase</div>
+  </footer>
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+</body>
+</html>

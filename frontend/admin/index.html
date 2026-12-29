@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BoardEase – A Mobile Boarding House Management and Tenant Monitoring Application" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>BoardEase | Boarding house management</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="home">
+  <header class="site-nav on-photo" id="siteNav">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="BoardEase home">
+        <span class="logo-badge"><img src="../assets/icons/logo-light.svg" alt="" width="40" height="33" /></span>
+        <span class="logo-stack">
+          <span class="logo-text">Board<span>Ease</span></span>
+          <small>Boarding House Management</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span data-icon="menu"></span></button>
+      <nav class="site-links" id="siteLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+        <a href="login.html" class="nav-pill">Log in <span data-icon="arrowRight" data-class="icon icon-sm"></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-photo">
+      <img class="hero-bg" src="../assets/images/boarding-house.jpg" alt="" width="1448" height="1086" />
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1>Boarding house management and tenant monitoring</h1>
+        <p class="lead">BoardEase provides a centralized platform for tenant records, room occupancy, rental and utility billing, payments, rental agreements and deposits, complaints and maintenance requests, and announcements.</p>
+        <a href="login.html" class="hero-go">
+          <span class="hero-go-circle"><span data-icon="arrowRight"></span></span>
+          Get started
+        </a>
+      </div>
+    </section>
+
+    <section class="web-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>About BoardEase</h2>
+          <p class="section-lead">BoardEase is a mobile boarding house management and tenant monitoring application developed as a Progressive Web Application (PWA). It provides a centralized platform for managing tenant and visitor records, room assignments, rental billing, utility computation and allocation, payment recording and verification, rental agreements and deposits, complaints and maintenance requests, and announcements. Tenants can use BoardEase to view their room information, rental and utility bills, billing computations, payment records, rental agreements, and deposit records, and to receive notifications and reminders about their stay.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="web-section support" id="support">
+      <div class="container">
+        <div class="support-head">
+          <h2>Support</h2>
+          <p class="support-sub">Need Help? We're Here to Assist.</p>
+          <p class="section-lead">Having trouble using BoardEase? For questions about your account, bills, payments, or rental agreement, please contact the boarding house Administrator/Owner. To report a concern about your room or the boarding house facilities, submit a complaint or maintenance request through the Requests section and monitor its status in your account.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Board<span>Ease</span></span>
+        <p>A boarding house management and tenant monitoring application.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span id="year"></span> BoardEase</div>
+  </footer>
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+</body>
+</html>

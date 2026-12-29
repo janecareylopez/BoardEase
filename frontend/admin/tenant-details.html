@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Tenant Profile | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="tenants">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="tenants.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Tenant Profile</h1>
+            <p id="pageSub">&nbsp;</p>
+          </div>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn btn-primary" id="editTenantBtn"><span data-icon="edit" data-class="icon icon-sm"></span> Edit tenant information</button>
+        </div>
+      </header>
+
+      <section class="stat-grid four" aria-label="Tenant summary">
+        <div class="stat"><div class="stat-foot">Current room</div><div class="stat-value" id="tRoom">–</div><div class="stat-icon"><span data-icon="home" data-class="icon"></span></div></div>
+        <div class="stat"><div class="stat-foot">Outstanding balance</div><div class="stat-value stat-money" id="tBalance">–</div><div class="stat-icon"><span data-icon="bill" data-class="icon"></span></div></div>
+        <div class="stat"><div class="stat-foot">Contract end date</div><div class="stat-value stat-money" id="tAgrEnd">–</div><div class="stat-icon"><span data-icon="file" data-class="icon"></span></div></div>
+        <div class="stat"><div class="stat-foot">Remaining deposit</div><div class="stat-value stat-money" id="tDeposit">–</div><div class="stat-icon"><span data-icon="card" data-class="icon"></span></div></div>
+      </section>
+
+      <div class="tabs-row">
+        <div class="tabs" role="tablist" id="profileTabs">
+          <button class="tab active" role="tab" data-tab="overview">Overview</button>
+          <button class="tab" role="tab" data-tab="billing">Bills and payments <span class="count" id="cBills">0</span></button>
+          <button class="tab" role="tab" data-tab="visitors">Visitor records <span class="count" id="cVisitors">0</span></button>
+          <button class="tab" role="tab" data-tab="agreement">Rental agreement and deposit</button>
+          <button class="tab" role="tab" data-tab="requests">Complaints and requests <span class="count" id="cRequests">0</span></button>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <div data-panel="overview">
+        <div class="dash-grid">
+          <section class="card">
+            <div class="card-title">Personal and contact information</div>
+            <dl class="detail-grid" id="tPersonal"></dl>
+          </section>
+          <section class="card">
+            <div class="card-title">Emergency contact</div>
+            <dl class="detail-grid" id="tEmergency"></dl>
+            <div class="card-title" style="margin-top:22px">Account</div>
+            <dl class="detail-grid" id="tAccount"></dl>
+          </section>
+        </div>
+        <section class="card" style="margin-top:16px">
+          <div class="card-title">Room assignment</div>
+          <dl class="detail-grid four-col" id="tRoomInfo"></dl>
+        </section>
+      </div>
+
+      <!-- Bills & payments -->
+      <div data-panel="billing" class="hidden">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Bill</th><th>Billing period</th><th>Amount due</th><th>Amount paid</th><th>Outstanding balance</th><th>Due date</th><th>Payment status</th><th>View</th></tr></thead>
+            <tbody id="tBills"></tbody>
+          </table>
+        </div>
+        <div class="section-head"><h3>Payment history</h3></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Date</th><th>Bill</th><th>Method</th><th>Reference no.</th><th>Amount</th><th>Status</th><th>View</th></tr></thead>
+            <tbody id="tPayments"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visitors -->
+      <div data-panel="visitors" class="hidden">
+        <div class="section-head" style="margin-top:0">
+          <h3>Visitor records</h3>
+          <a class="btn btn-primary btn-sm" id="addVisitorBtn" href="add-visitor.html"><span data-icon="plus" data-class="icon icon-sm"></span> Record visitor</a>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Visitor</th><th>Visit date</th><th>Time in</th><th>Time out</th><th>Purpose</th><th>View</th></tr></thead>
+            <tbody id="tVisitors"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Agreement & deposit -->
+      <div data-panel="agreement" class="hidden">
+        <div class="dash-grid">
+          <section class="card">
+            <div class="card-title">Rental agreement <a id="tAgrLink" href="#">View rental agreement</a></div>
+            <ul class="kv" id="tAgreement"></ul>
+          </section>
+          <section class="card">
+            <div class="card-title">Advance payment and security deposit <a id="tDepLink" href="#">View deposit record</a></div>
+            <ul class="kv" id="tDepositKv"></ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- Requests -->
+      <div data-panel="requests" class="hidden">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Concern category</th><th>Request type</th><th>Submission date</th><th>Request status</th><th>View</th></tr></thead>
+            <tbody id="tRequests"></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/tenant-details.js"></script>
+</body>
+</html>

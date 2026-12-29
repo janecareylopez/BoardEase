@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Edit Deposit Record | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="agreements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="agreements.html?tab=deposits" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Edit Deposit Record</h1>
+            <p id="pageSub">Update the recorded advance payment and security deposit.</p>
+          </div>
+        </div>
+      </header>
+
+      <form class="form-wrap" id="depForm" novalidate style="max-width:640px">
+        <section class="form-section">
+          <h3 id="depFor"><span data-icon="card" data-class="icon icon-sm"></span> Deposit</h3>
+          <div class="form-grid">
+            <div class="field full"><label for="advance">Advance payment (₱) <span class="req">*</span></label><input class="input" id="advance" name="advance" type="number" min="0" step="0.01" required /><small class="error-text"></small></div>
+            <div class="field full"><label for="security">Security deposit (₱) <span class="req">*</span></label><input class="input" id="security" name="security" type="number" min="0" step="0.01" required /><small class="error-text"></small></div>
+          </div>
+        </section>
+        <div class="form-actions end">
+          <a class="btn btn-ghost" id="cancelBtn" href="#">Cancel</a>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save changes</button>
+        </div>
+      </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/deposit-details.js"></script>
+</body>
+</html>

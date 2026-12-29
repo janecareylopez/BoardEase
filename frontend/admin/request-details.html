@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Request Details | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="requests">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="requests.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Complaint Details</h1>
+            <p id="pageSub">Concern details, supporting image, actions taken, and request status.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="form-wrap">
+        <section class="card">
+          <div class="detail-card-head">
+            <div><h3 id="qTitle">Loading…</h3><div class="sub"><span id="qSub"></span></div></div>
+            <div id="qStatus"></div>
+          </div>
+          <dl class="detail-grid">
+            <div><dt>Tenant</dt><dd id="qTenant">—</dd></div>
+            <div><dt>Room</dt><dd id="qRoom">—</dd></div>
+            <div><dt>Request type</dt><dd id="qType">—</dd></div>
+            <div><dt>Concern category</dt><dd id="qCategory">—</dd></div>
+            <div><dt>Submission date</dt><dd id="qDate">—</dd></div>
+            <div><dt>Contact number</dt><dd id="qContact">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="card" style="margin-top:1.25rem">
+          <div class="card-title">Description</div>
+          <p id="qDesc" style="color:var(--brown-light)">—</p>
+        </section>
+
+        <section class="card" style="margin-top:1.25rem">
+          <div class="card-title">Supporting image</div>
+          <div id="qImage"></div>
+        </section>
+
+        <section class="card" style="margin-top:1.25rem">
+          <div class="card-title">Actions taken</div>
+          <ul class="timeline" id="qActions"></ul>
+        </section>
+
+        <div class="form-actions end" style="margin-top:1.25rem">
+          <button type="button" class="btn btn-primary" id="updateBtn"><span data-icon="edit" data-class="icon icon-sm"></span> Update request status</button>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/request-details.js"></script>
+</body>
+</html>

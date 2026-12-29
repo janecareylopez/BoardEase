@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Deposit Record | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="agreements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="agreements.html?tab=deposits" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Deposit Record</h1>
+            <p id="pageSub">Advance payment, security deposit, deductions, and remaining deposit balance.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="form-wrap">
+        <section class="card">
+          <div class="detail-card-head">
+            <div><h3 id="dTitle">Loading…</h3><div class="sub"><span id="dSub"></span></div></div>
+            <div id="dStatus"></div>
+          </div>
+          <ul class="kv" id="dLines"></ul>
+        </section>
+
+        <div class="section-head"><h3>Deposit deductions</h3></div>
+        <div class="table-wrap">
+          <table class="table" style="min-width:520px">
+            <thead><tr><th>Date</th><th>Reason</th><th>Amount</th></tr></thead>
+            <tbody id="dRows"></tbody>
+          </table>
+        </div>
+
+        <div class="form-actions end" style="margin-top:1.25rem">
+          <a class="btn btn-ghost" id="editDepBtn" href="#"><span data-icon="edit" data-class="icon icon-sm"></span> Edit deposit record</a>
+          <a class="btn btn-primary" id="dedBtn" href="#"><span data-icon="plus" data-class="icon icon-sm"></span> Record deposit deduction</a>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/deposit-details.js"></script>
+</body>
+</html>

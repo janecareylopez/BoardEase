@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Record Deposit Deduction | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="agreements">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="agreements.html?tab=deposits" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Record Deposit Deduction</h1>
+            <p id="pageSub">Record a deduction from the security deposit as decided by the boarding house management.</p>
+          </div>
+        </div>
+      </header>
+
+      <form class="form-wrap" id="dedForm" novalidate style="max-width:640px">
+        <section class="form-section">
+          <h3 id="dedFor"><span data-icon="card" data-class="icon icon-sm"></span> Deduction</h3>
+          <div class="note" id="dedRemaining"><span data-icon="info" data-class="icon icon-sm"></span> Loading remaining deposit…</div>
+          <div class="form-grid">
+            <div class="field"><label for="date">Date <span class="req">*</span></label><input class="input" id="date" name="date" type="date" required /><small class="error-text"></small></div>
+            <div class="field"><label for="amount">Amount (₱) <span class="req">*</span></label><input class="input" id="amount" name="amount" type="number" min="1" step="0.01" required /><small class="error-text"></small></div>
+            <div class="field full"><label for="reason">Reason <span class="req">*</span></label><textarea class="textarea" id="reason" name="reason" maxlength="250" required placeholder="e.g. Replacement of damaged door lock" style="min-height:90px"></textarea><small class="error-text"></small></div>
+          </div>
+        </section>
+        <div class="form-actions end">
+          <a class="btn btn-ghost" id="cancelBtn" href="#">Cancel</a>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save deposit deduction</button>
+        </div>
+      </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/deposit-details.js"></script>
+</body>
+</html>

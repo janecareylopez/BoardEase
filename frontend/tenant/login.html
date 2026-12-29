@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6EEE7">
+  <title>Tenant Login · BoardEase</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tenant.css">
+</head>
+<body>
+  <main class="screen auth">
+    <div class="auth-head">
+      <div class="logo-tile md"><img src="../assets/icons/logo.svg" alt="BoardEase logo"></div>
+      <h1>Tenant Login</h1>
+      <p class="sub">Use the account given by your administrator.</p>
+    </div>
+
+    <form class="form" id="loginForm" novalidate>
+      <div class="alert" id="alert" role="alert" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
+        <span></span>
+      </div>
+
+      <label class="field-label" for="username">Username</label>
+      <div class="input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <input id="username" name="username" type="text" placeholder="Enter your username"
+               autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </div>
+
+      <label class="field-label" for="password">Password</label>
+      <div class="input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <input id="password" name="password" type="password" placeholder="Enter your password"
+               autocomplete="current-password" required>
+        <button class="eye" type="button" data-toggle-password="password" aria-label="Show password">
+          <svg class="ic-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
+          <svg class="ic-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="row-end"><a class="link" href="forgot-password.html">Forgot password?</a></div>
+
+      <button class="btn btn-primary" type="submit" id="loginBtn">
+        <span>Log In</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </main>
+
+  <script src="../js/tenant/common.js"></script>
+  <script src="../js/tenant/auth-service.js"></script>
+  <script src="../js/tenant/login.js"></script>
+</body>
+</html>

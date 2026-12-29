@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Payment Details | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="billing">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="billing.html?tab=payments" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Payment Details</h1>
+            <p id="pageSub">Payment record and the submitted proof of online payment.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="two-col receipt-cols">
+        <div class="receipt-wrap">
+          <article class="receipt" aria-labelledby="pTitle">
+            <header class="receipt-head">
+              <img class="logo-mark" src="../assets/icons/logo.svg" alt="" width="44" height="36" />
+              <span class="receipt-brand">BoardEase</span>
+              <h2 id="pTitle">Loading…</h2>
+              <p class="receipt-no" id="pNo">&nbsp;</p>
+            </header>
+            <dl class="receipt-meta">
+              <div><dt>Tenant</dt><dd id="pTenant">—</dd></div>
+              <div><dt>Room</dt><dd id="pRoom">—</dd></div>
+              <div><dt>Bill</dt><dd id="pBill">—</dd></div>
+              <div><dt>Payment method</dt><dd id="pMethod">—</dd></div>
+            </dl>
+            <ul class="receipt-lines" id="pLines"></ul>
+            <footer class="receipt-foot">
+              <span>Payment status</span>
+              <span id="pStatus"></span>
+            </footer>
+          </article>
+        </div>
+
+        <section class="card" id="proofCard">
+          <div class="card-title">Proof of payment</div>
+          <div class="img-ph proof-ph" id="proofBox">Proof of payment image</div>
+          <p class="muted" style="font-size:.8rem;margin-top:.6rem">Submitted by the tenant through their account. Check the amount and reference number against the GCash or bank records before confirming the payment.</p>
+          <div class="form-actions hidden" id="reviewActions">
+            <button type="button" class="btn btn-outline" id="rejectBtn">Reject payment</button>
+            <button type="button" class="btn btn-primary" id="confirmBtn"><span data-icon="check" data-class="icon icon-sm"></span> Confirm payment</button>
+          </div>
+        </section>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/payment-details.js"></script>
+</body>
+</html>

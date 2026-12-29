@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Log out | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="logout">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Log out</h1>
+            <p id="pageSub">End your BoardEase session.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="logout-wrap">
+        <div class="card logout-card">
+          <div class="logout-icon"><span data-icon="logout" data-class="icon"></span></div>
+          <h2>Log out of BoardEase?</h2>
+          <p>You will need to log in again with your username and password to access the administrative functions.</p>
+          <div class="form-actions" style="justify-content:center">
+            <button type="button" class="btn btn-ghost" id="cancelLogout">Cancel</button>
+            <button type="button" class="btn btn-primary" id="confirmLogout"><span data-icon="logout" data-class="icon icon-sm"></span> Log out</button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/logout.js"></script>
+</body>
+</html>

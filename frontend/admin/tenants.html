@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Tenant Management | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="tenants">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Tenant Management</h1>
+            <p id="pageSub">Register tenants, update tenant information, and manage account status.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabs-row">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-status="active">Active <span class="count" id="countActive">0</span></button>
+          <button class="tab" role="tab" data-status="inactive">Inactive <span class="count" id="countInactive">0</span></button>
+        </div>
+        <a href="register-tenant.html" class="btn btn-primary"><span data-icon="plus" data-class="icon icon-sm"></span> Register tenant</a>
+      </div>
+
+      <div class="search">
+        <span data-icon="search" data-class="icon"></span>
+        <label for="search" class="sr-only">Search tenants</label>
+        <input id="search" class="input" type="search" placeholder="Search by name, room, or email…" />
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Tenant</th><th>Room</th><th>Contact number</th><th>Move-in date</th><th>Username</th><th>Account status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="tenantRows">
+            <tr><td colspan="7"><div class="skeleton"></div></td></tr>
+            <tr><td colspan="7"><div class="skeleton"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/tenants.js"></script>
+</body>
+</html>

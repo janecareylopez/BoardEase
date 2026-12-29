@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Dashboard | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="dashboard">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <div>
+            <h1 id="pageTitle">Good day, Administrator</h1>
+            <p id="pageSub">Overview of boarding house operations for the selected billing period.</p>
+          </div>
+        </div>
+        <div class="page-head-actions">
+          <div class="header-tools" id="headerTools"></div>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <label class="period-picker">
+          <span data-icon="calendar" data-class="icon icon-sm"></span>
+          <span class="sr-only">Billing period</span>
+          <select id="period"></select>
+        </label>
+      </div>
+
+      <section class="stat-grid" aria-label="Summary">
+        <a class="stat" href="tenants.html">
+          <div class="stat-foot">Active tenants</div>
+          <div class="stat-value" data-key="tenants">–</div>
+          <div class="stat-icon"><span data-icon="user" data-class="icon"></span></div>
+          <span class="stat-go"><span data-icon="arrowRight" data-class="icon icon-sm"></span></span>
+        </a>
+        <a class="stat" href="rooms.html">
+          <div class="stat-foot">Available rooms</div>
+          <div class="stat-value" data-key="availableRooms">–</div>
+          <div class="stat-icon"><span data-icon="home" data-class="icon"></span></div>
+          <span class="stat-go"><span data-icon="arrowRight" data-class="icon icon-sm"></span></span>
+        </a>
+        <a class="stat" href="billing.html">
+          <div class="stat-foot">Unpaid bills</div>
+          <div class="stat-value" data-key="unpaidBills">–</div>
+          <div class="stat-icon"><span data-icon="bill" data-class="icon"></span></div>
+          <span class="stat-go"><span data-icon="arrowRight" data-class="icon icon-sm"></span></span>
+        </a>
+        <a class="stat" href="billing.html?tab=payments">
+          <div class="stat-foot">Payments for verification</div>
+          <div class="stat-value" data-key="pendingPayments">–</div>
+          <div class="stat-icon"><span data-icon="card" data-class="icon"></span></div>
+          <span class="stat-go"><span data-icon="arrowRight" data-class="icon icon-sm"></span></span>
+        </a>
+        <a class="stat" href="requests.html">
+          <div class="stat-foot">Unresolved requests</div>
+          <div class="stat-value" data-key="openRequests">–</div>
+          <div class="stat-icon"><span data-icon="alert" data-class="icon"></span></div>
+          <span class="stat-go"><span data-icon="arrowRight" data-class="icon icon-sm"></span></span>
+        </a>
+      </section>
+
+      <section class="summary-row" aria-label="Billing summary">
+        <div class="summary"><div class="stat-icon"><span data-icon="bill" data-class="icon"></span></div><div><small>Total billed</small><strong id="sumBilled">–</strong></div></div>
+        <div class="summary"><div class="stat-icon"><span data-icon="check" data-class="icon"></span></div><div><small>Total collected</small><strong id="sumCollected">–</strong></div></div>
+        <div class="summary accent"><div class="stat-icon"><span data-icon="clock" data-class="icon"></span></div><div><small>Outstanding balance</small><strong id="sumOutstanding">–</strong></div></div>
+      </section>
+
+      <section class="dash-grid">
+        <article class="card">
+          <div class="card-title">Room occupancy status <a href="rooms.html">View rooms</a></div>
+          <div class="donut-wrap">
+            <div class="donut" id="donut">
+              <div class="donut-center"><strong id="occRate">–</strong><span>rooms</span></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">Recent payments <a href="billing.html?tab=payments">View all</a></div>
+          <ul class="activity" id="activity">
+            <li><div class="skeleton" style="width:100%"></div></li>
+            <li><div class="skeleton" style="width:80%"></div></li>
+            <li><div class="skeleton" style="width:90%"></div></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="dash-grid">
+        <article class="card">
+          <div class="card-title">Agreements nearing expiration <a href="agreements.html">View agreements</a></div>
+          <p class="room-hint" id="agrSummary" style="margin:-8px 0 14px"></p>
+          <ul class="mini-list" id="agrList"><li><div class="skeleton" style="width:100%"></div></li></ul>
+        </article>
+        <article class="card">
+          <div class="card-title">Unresolved complaints and requests <a href="requests.html">View all</a></div>
+          <ul class="mini-list" id="reqList"><li><div class="skeleton" style="width:100%"></div></li></ul>
+        </article>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/dashboard.js"></script>
+</body>
+</html>

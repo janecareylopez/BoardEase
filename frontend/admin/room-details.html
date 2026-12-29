@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <title>Room Details | BoardEase Admin</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin" data-page="rooms">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <div class="content">
+      <header class="page-head">
+        <div class="page-head-left">
+          <a href="rooms.html" class="back-link" aria-label="Back"><span data-icon="arrowLeft"></span></a>
+          <div>
+            <h1 id="pageTitle">Room Details</h1>
+            <p id="pageSub">Room information, room occupancy, and move-in and move-out records.</p>
+          </div>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn btn-outline" id="editRoomBtn"><span data-icon="edit" data-class="icon icon-sm"></span> Edit room</button>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <div id="rDoor"></div>
+        <div>
+          <h2 id="rTitle">Loading…</h2>
+          <p id="rSub">&nbsp;</p>
+          <p id="rDesc" style="margin-top:.35rem">&nbsp;</p>
+        </div>
+        <div id="rStatus"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Room information</div>
+        <dl class="detail-grid">
+          <div><dt>Room type</dt><dd id="rType">—</dd></div>
+          <div><dt>Monthly rental rate</dt><dd id="rRate">—</dd></div>
+          <div><dt>Maximum occupancy</dt><dd id="rCap">—</dd></div>
+          <div><dt>Current occupants</dt><dd id="rOcc">—</dd></div>
+          <div><dt>Room availability</dt><dd id="rAvail">—</dd></div>
+          <div><dt>Floor</dt><dd id="rFloor">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="section-head">
+        <h3>Move-in and move-out records</h3>
+        <a class="btn btn-primary btn-sm" id="assignBtn" href="#"><span data-icon="plus" data-class="icon icon-sm"></span> Assign tenant</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Tenant</th><th>Move-in date</th><th>Move-out date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="historyRows"><tr><td colspan="5"><div class="skeleton"></div></td></tr></tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/admin/api.js"></script>
+  <script src="../js/admin/mock.js"></script>
+  <script src="../js/admin/app.js"></script>
+  <script src="../js/admin/pages/room-details.js"></script>
+</body>
+</html>
